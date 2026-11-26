@@ -519,7 +519,7 @@ def main(spec_path):
     final = os.path.join(out, f"{spec.SLUG}.mp4")
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lst, "-i", os.path.join(out, "mix.wav"),
                     "-map", "0:v", "-map", "1:a", "-vf", "scale=3840:2160:flags=lanczos,unsharp=5:5:0.4", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
-                    "-pix_fmt", "yuv420p", "-r", "30", "-movflags", "+faststart", "-af", "loudnorm=I=-15:TP=-1.5:LRA=11", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-shortest", final + ".tmp.mp4"], check=True)
+                    "-pix_fmt", "yuv420p", "-r", "30", "-movflags", "+faststart", "-af", "loudnorm=I=-15:TP=-1.5:LRA=11", "-ac", "2", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-shortest", final + ".tmp.mp4"], check=True)
     os.replace(final + ".tmp.mp4", final)
 
     # 5) captions (SRT): split each scene's text by sentence, time by length
